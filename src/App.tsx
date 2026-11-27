@@ -8,6 +8,12 @@ import Drivers from './pages/Drivers';
 export default function App() {
   return (
     <HashRouter>
+      <aside className="data-outage" aria-label="Live data status">
+        <div className="data-outage-inner">
+          <strong>Live F1 data is unavailable</strong>
+          <p>Pit Wall previously loaded schedules, results, and standings from f1api.dev. The API’s deployment is paused, and there’s no confirmed date for its return.</p>
+        </div>
+      </aside>
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/seasons" element={<SeasonSelection />} />
