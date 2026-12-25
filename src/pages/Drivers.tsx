@@ -14,15 +14,14 @@ import {
     type TooltipItem
 } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
-import { formatUtcDate, getCurrentYear } from '../utils/date';
+import { formatUtcDate, getInitialSeason } from '../utils/date';
 import './Drivers.css';
 
 // Register Chart.js components
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
 export default function Drivers() {
-    const initialYear = Number(localStorage.getItem('selectedSeason')) || getCurrentYear();
-    const [selectedYear, setSelectedYear] = useState<number>(initialYear);
+    const [selectedYear, setSelectedYear] = useState<number>(getInitialSeason);
     
     // Sidebar state
     const [allDrivers, setAllDrivers] = useState<DriverStanding[]>([]);

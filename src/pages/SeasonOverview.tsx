@@ -5,11 +5,11 @@ import { getTrackImage } from '../utils/tracks';
 import { getCountryFlag } from '../utils/flags';
 import { FaFlagCheckered, FaTimes } from 'react-icons/fa';
 import Navbar from '../components/Navbar';
-import { formatUtcDate, getCurrentYear, getTodayIsoDate } from '../utils/date';
+import { formatUtcDate, getInitialSeason, getTodayIsoDate } from '../utils/date';
 import './SeasonOverview.css';
 
 export default function SeasonOverview() {
-    const [selectedYear, setSelectedYear] = useState<number>(getCurrentYear());
+    const [selectedYear, setSelectedYear] = useState<number>(getInitialSeason);
     
     const [races, setRaces] = useState<Race[]>([]);
     const [standings, setStandings] = useState<DriverStanding[]>([]);
@@ -17,19 +17,12 @@ export default function SeasonOverview() {
     const [podium, setPodium] = useState<RaceResult[]>([]);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
-    // Initial load: get selected year
-    useEffect(() => {
-        const saved = localStorage.getItem('selectedSeason');
-        if (saved) {
-            setSelectedYear(Number(saved));
-        }
-    }, []);
-
     // Fetch Dashboard Data whenever selectedYear changes
     useEffect(() => {
         if (!selectedYear) return;
 
         async function loadDashboard() {
+            setFullStandings([]);
             try {
                 // 1. Get Schedule
                 const scheduleData = await fetchSeasonRaces(selectedYear);

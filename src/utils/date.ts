@@ -2,6 +2,10 @@ export function getCurrentYear() {
   return new Date().getFullYear();
 }
 
+export function getInitialSeason() {
+  return Number(localStorage.getItem('selectedSeason')) || getCurrentYear();
+}
+
 export function getTodayIsoDate() {
   return new Date().toISOString().split('T')[0];
 }

@@ -10,6 +10,8 @@ Pit Wall is a high-performance, responsive web application engineered to track, 
 
 - **Modular UI Components:** Built with reusable React components to maintain a clean codebase and a highly responsive, interactive front-end.
 
+- **Works Through API Outages:** Ships with a saved copy of the 2026 season and switches to it when the API stops responding. Update it with `npm run save-season -- 2026`.
+
 - **Lightning-Fast Builds:** Leverages Vite for an optimized development experience and highly performant production builds.
 
 **Tech Stack:** React, TypeScript, Vite, HTML5, CSS3, REST APIs

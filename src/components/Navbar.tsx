@@ -13,11 +13,15 @@ export default function Navbar({ selectedYear, onSeasonChange }: NavbarProps) {
     const [seasons, setSeasons] = useState<number[]>([]);
 
     useEffect(() => {
-        fetchSeasons().then(data => {
-            const years = data.championships.map(c => c.year).sort((a, b) => b - a);
-            setSeasons(years);
-        });
+        fetchSeasons()
+            .then(data => setSeasons(data.championships.map(c => c.year).sort((a, b) => b - a)))
+            .catch(err => console.error("Failed to load seasons:", err));
     }, []);
+
+    // The new year starts months before its season exists, so fall back to the latest one there is.
+    useEffect(() => {
+        if (seasons.length > 0 && !seasons.includes(selectedYear)) onSeasonChange(seasons[0]);
+    }, [seasons, selectedYear, onSeasonChange]);
 
     const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
         const year = Number(e.target.value);

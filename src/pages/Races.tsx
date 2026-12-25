@@ -4,13 +4,11 @@ import { fetchSeasonRaces, fetchRaceResults, type Race, type RaceResult } from '
 import { getTrackImage } from '../utils/tracks';
 import { getCountryFlag } from '../utils/flags';
 import { getTeamColor } from '../utils/team-colors';
-import { formatUtcDate, getCurrentYear, getTodayIsoDate } from '../utils/date';
+import { formatUtcDate, getInitialSeason, getTodayIsoDate } from '../utils/date';
 import './Races.css';
 
 export default function Races() {
-    // Standardize initial year from local storage
-    const initialYear = Number(localStorage.getItem('selectedSeason')) || getCurrentYear();
-    const [selectedYear, setSelectedYear] = useState<number>(initialYear);
+    const [selectedYear, setSelectedYear] = useState<number>(getInitialSeason);
     
     const [races, setRaces] = useState<Race[]>([]);
     const [selectedRace, setSelectedRace] = useState<Race | null>(null);
